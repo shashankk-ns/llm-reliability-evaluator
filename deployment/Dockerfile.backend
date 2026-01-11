@@ -1,0 +1,20 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY backend/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY evaluator/ ./evaluator/
+COPY backend/ ./backend/
+
+ENV PYTHONPATH=/app
+ENV DATA_DIRECTORY=/app/data
+ENV RESULTS_DIRECTORY=/app/data/results
+ENV INPUTS_DIRECTORY=/app/data/inputs
+
+RUN mkdir -p /app/data/results /app/data/inputs
+
+EXPOSE 8000
+
+CMD ["uvicorn", "backend.api:app", "--host", "0.0.0.0", "--port", "8000"]
